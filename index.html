@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#172554">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Barones">
+    <link rel="apple-touch-icon" href="./icons/icon-180.png">
+    <link rel="icon" href="./icons/barones.svg" type="image/svg+xml">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <title>Barones</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #f8fafc;
+        color: #172554;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+      }
+
+      main {
+        width: min(28rem, calc(100% - 3rem));
+        box-sizing: border-box;
+        padding: 2rem;
+        border: 1px solid #dbeafe;
+        border-radius: 1.5rem;
+        background: white;
+        box-shadow: 0 1rem 3rem rgb(23 37 84 / 8%);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 2rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+      }
+
+      .brand img {
+        width: 2.5rem;
+        height: 2.5rem;
+      }
+
+      h1 {
+        margin: 0 0 0.75rem;
+        font-size: 2rem;
+      }
+
+      p {
+        margin: 0;
+        color: #475569;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand">
+        <img src="./icons/barones.svg" alt="">
+        <span>BARONES</span>
+      </div>
+      <h1>Hoş geldin</h1>
+      <p>Barones uygulaması hazır. Bu sayfayı iPhone ana ekranına ekleyebilirsin.</p>
+    </main>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(error => {
+            console.error('Servis çalışanı kaydedilemedi:', error);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
